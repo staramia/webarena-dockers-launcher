@@ -1,0 +1,29 @@
+{
+  "host": "localhost",
+  "services": {
+    "shopping": {
+      "container_name": "shopping",
+      "image": "shopping_final_0712:latest",
+      "port": 7770
+    },
+    "shopping_admin": {
+      "container_name": "shopping_admin",
+      "image": "shopping_admin_final_0719:latest",
+      "port": 7780
+    },
+    "forum": {
+      "container_name": "forum",
+      "image": "postmill-populated-exposed-withimg:latest",
+      "port": 9999
+    },
+    "gitlab": {
+      "container_name": "gitlab",
+      "image": "gitlab-populated-final-port8023:latest",
+      "port": 8023,
+      "container_port": 8023,
+      "run_args": [
+        "/opt/gitlab/embedded/bin/runsvdir-start"
+      ]
+    }
+  }
+}
